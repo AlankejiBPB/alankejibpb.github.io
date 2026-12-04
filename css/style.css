@@ -1,902 +1,498 @@
-@charset "UTF-8";
-/* ==========================================================================
-   md-blue-ink.css  |  深海蓝墨 · Deep-Sea Ink
-   --------------------------------------------------------------------------
-   一套用于 Markdown → HTML 标准输出的排版样式。
+/* ============================================================
+   Markdown · "Deep Blue" 唯美大气主题
+   用法：<article class="markdown-body"> ... </article>
+   ============================================================ */
 
-   设计取向
-   · 纸面：冷白微蓝，不是暖米色；墨色：真正的蓝黑（蓝调深墨，不是纯黑）
-   · 字体：正文衬线（长文耐读、有书卷气），标题无衬线（结构清晰、下笔干净）
-   · 记忆点：整页只有一处深色——代码块，像一扇看到深海的舷窗
-   · 水平分隔语言统一：h2 顶部细线 / hr 中部一点微光 / h1 收笔短线
+.markdown-body {
+  /* —— 蓝黑色阶 —— */
+  --ink-950: #050912;
+  --ink-900: #0a1120;
+  --ink-800: #111c33;
+  --ink-700: #1b2a47;
+  --ink-600: #2c3f63;
+  --ink-500: #4a5f87;
+  --ink-400: #7488a8;
+  --ink-300: #a3b3cc;
+  --ink-200: #cbd6e6;
+  --ink-100: #e6ecf5;
+  --ink-50:  #f4f7fc;
 
-   用法
-   1) 给渲染容器加上 class="md-doc"：
-        <article class="md-doc"> ...markdown 渲染结果... </article>
-   2) 若整页就是一篇文档，可直接把下方 .md-doc 换成 body，
-      但需自行处理 body 的 margin。
-   3) 主题：默认跟随系统深浅色。强制指定用 data-theme：
-        <article class="md-doc" data-theme="dark">
-        <article class="md-doc" data-theme="light">
-   4) 可选增强类：
-        .md-doc--numbered  给 h2 自动编号（01 / 02 …），文档确为章节序列时再用
-        .md-doc--dropcap   首段首字下沉（西文效果好，中文慎用）
+  /* —— 主蓝 —— */
+  --blue-600: #1d3fae;
+  --blue-500: #2957d6;
+  --blue-400: #4a7bf0;
+  --blue-300: #7aa2ff;
+  --blue-glow: rgba(74, 123, 240, 0.22);
 
-   所有元素级选择器都包在 :where() 内，特异性仅 0,1,0——
-   你有自己的样式时直接覆盖即可，不需要 !important。
-   ========================================================================== */
+  --bg:        #ffffff;
+  --bg-soft:   #f6f9fe;
+  --bg-tint:   #eef3fc;
+  --border:    #e2e9f4;
+  --border-strong: #ccd8ea;
 
-/* --------------------------------------------------------------------------
-   1. 设计令牌
-   -------------------------------------------------------------------------- */
+  --radius:   16px;
+  --radius-sm: 10px;
 
-.md-doc {
-  /* 字体族 */
-  --md-font-body: "Source Serif 4", "Source Serif Pro", "Noto Serif SC",
-    "Source Han Serif SC", "Songti SC", Cambria, Georgia, "Times New Roman", serif;
-  --md-font-head: "Inter Tight", "Inter", "SF Pro Display", -apple-system,
-    "Segoe UI", "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
-    "Microsoft YaHei", sans-serif;
-  --md-font-mono: "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace,
-    Menlo, Consolas, "Liberation Mono", monospace;
-
-  /* 尺度 */
-  --md-fs-body: 1.0625rem;
-  --md-lh-body: 1.78;
-  --md-measure: 46rem;      /* 约 68–72 字符行宽 */
-  --md-flow: 1.15em;        /* 段落节奏 */
-  --md-radius: 4px;
-
-  /* 墨蓝阶 */
-  --md-ink-strong: #0a1526;
-  --md-ink: #16233a;
-  --md-ink-soft: #4c5f78;
-  --md-ink-faint: #8296ae;
-
-  /* 主色（深海蓝） */
-  --md-navy: #143a66;
-  --md-navy-lit: #2b5c96;
-  --md-navy-wash: rgba(20, 58, 102, 0.055);
-  --md-link-line: rgba(20, 58, 102, 0.32);
-  --md-mark: rgba(20, 58, 102, 0.14);
-  --md-select: rgba(20, 58, 102, 0.16);
-
-  /* 面 */
-  --md-paper: #fbfcfe;
-  --md-surface: #f0f4f9;
-  --md-surface-2: #e7eef6;
-  --md-line: #dce3ed;
-  --md-line-soft: #eaeff6;
-
-  /* 深海代码窗 */
-  --md-code-bg: #0a1524;
-  --md-code-ink: #d3e0f0;
-  --md-code-dim: #6c86a3;
-  --md-code-edge: rgba(255, 255, 255, 0.07);
-  --md-code-shadow: 0 20px 44px -30px rgba(6, 16, 30, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.055);
-
-  --md-shadow-img: 0 1px 2px rgba(10, 21, 38, 0.07),
-    0 14px 30px -22px rgba(10, 21, 38, 0.4);
+  --font: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei",
+          system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
+               "Courier New", monospace;
 }
 
-/* 暗色：深海夜色 —— 同一个气质，把蓝提亮成月光下的海面 */
-@media (prefers-color-scheme: dark) {
-  .md-doc:not([data-theme="light"]) {
-    --md-ink-strong: #eaf2fc;
-    --md-ink: #c8d6e7;
-    --md-ink-soft: #8ea3bb;
-    --md-ink-faint: #64788f;
-    --md-navy: #79a8e4;
-    --md-navy-lit: #a6c8f4;
-    --md-navy-wash: rgba(121, 168, 228, 0.085);
-    --md-link-line: rgba(121, 168, 228, 0.4);
-    --md-mark: rgba(121, 168, 228, 0.18);
-    --md-select: rgba(121, 168, 228, 0.22);
-    --md-paper: #070e18;
-    --md-surface: #0c1725;
-    --md-surface-2: #121f30;
-    --md-line: #1a2a3f;
-    --md-line-soft: #14202f;
-    --md-code-bg: #040a12;
-    --md-code-ink: #cfdcec;
-    --md-code-dim: #5b7391;
-    --md-code-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.8),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    --md-shadow-img: 0 1px 2px rgba(0, 0, 0, 0.4),
-      0 14px 30px -22px rgba(0, 0, 0, 0.7);
-  }
-}
-
-.md-doc[data-theme="dark"] {
-  --md-ink-strong: #eaf2fc;
-  --md-ink: #c8d6e7;
-  --md-ink-soft: #8ea3bb;
-  --md-ink-faint: #64788f;
-  --md-navy: #79a8e4;
-  --md-navy-lit: #a6c8f4;
-  --md-navy-wash: rgba(121, 168, 228, 0.085);
-  --md-link-line: rgba(121, 168, 228, 0.4);
-  --md-mark: rgba(121, 168, 228, 0.18);
-  --md-select: rgba(121, 168, 228, 0.22);
-  --md-paper: #070e18;
-  --md-surface: #0c1725;
-  --md-surface-2: #121f30;
-  --md-line: #1a2a3f;
-  --md-line-soft: #14202f;
-  --md-code-bg: #040a12;
-  --md-code-ink: #cfdcec;
-  --md-code-dim: #5b7391;
-  --md-code-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --md-shadow-img: 0 1px 2px rgba(0, 0, 0, 0.4),
-    0 14px 30px -22px rgba(0, 0, 0, 0.7);
-}
-
-/* --------------------------------------------------------------------------
-   2. 版面
-   -------------------------------------------------------------------------- */
-
-.md-doc {
+/* ---------- 容器：带极淡光晕与上方留白 ---------- */
+.markdown-body {
   box-sizing: border-box;
-  max-width: var(--md-measure);
-  margin-inline: auto;
-  padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.35rem, 4.5vw, 2.75rem)
-    clamp(3rem, 8vw, 6rem);
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 80px 40px 120px;
 
-  background: var(--md-paper);
-  color: var(--md-ink);
-  font-family: var(--md-font-body);
-  font-size: var(--md-fs-body);
-  line-height: var(--md-lh-body);
-  text-align: left;
+  color: var(--ink-700);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
 
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  text-rendering: optimizeLegibility;
+  /* 页面氛围：顶部一抹极淡蓝光 */
+  background:
+    radial-gradient(1200px 400px at 50% -120px,
+                    rgba(74, 123, 240, 0.08), transparent 70%),
+    var(--bg);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  hanging-punctuation: allow-end;
+  text-rendering: optimizeLegibility;
 }
 
-.md-doc *,
-.md-doc *::before,
-.md-doc *::after {
-  box-sizing: border-box;
-}
+.markdown-body > *:first-child { margin-top: 0; }
+.markdown-body > *:last-child  { margin-bottom: 0; }
 
-.md-doc :where([id]) {
-  scroll-margin-top: 2.5rem;
-}
+/* ---------- 标题 ---------- */
 
-.md-doc ::selection {
-  background: var(--md-select);
-  color: var(--md-ink-strong);
-}
-
-.md-doc :where(:focus-visible) {
-  outline: 2px solid var(--md-navy);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-
-/* --------------------------------------------------------------------------
-   3. 标题
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--md-font-head);
-  font-weight: 620;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
-  color: var(--md-ink-strong);
-  text-wrap: balance;
-  scroll-margin-top: 2.5rem;
-}
-
-/* h1：唯一的大字，收笔一道短短的海面线 */
-.md-doc :where(h1) {
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.95rem, 1.35rem + 2.2vw, 2.75rem);
-  font-weight: 640;
-  line-height: 1.14;
-  letter-spacing: -0.026em;
-}
-
-.md-doc > :where(h1):first-child {
-  margin-top: 0;
-}
-
-.md-doc > h1:first-child::after {
-  content: "";
-  display: block;
-  width: 3.5rem;
-  height: 2px;
-  margin-top: 1.4rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--md-navy), transparent);
-}
-
-/* 导语段：紧跟大标题的第一段，稍大、稍淡，给阅读一个缓坡 */
-.md-doc > h1:first-child + p {
-  margin-bottom: 2.1rem;
-  font-size: 1.14em;
-  line-height: 1.72;
-  color: var(--md-ink-soft);
-}
-
-/* h2：一条细线开启新章节 */
-.md-doc :where(h2) {
-  margin: 3.1rem 0 1.05rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--md-line);
-  font-size: 1.42rem;
-  letter-spacing: -0.014em;
-}
-
-.md-doc :where(h3) {
-  margin: 2.1rem 0 0.7rem;
-  font-size: 1.16rem;
-  font-weight: 600;
-}
-
-.md-doc :where(h4) {
-  margin: 1.7rem 0 0.5rem;
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--md-ink);
-}
-
-.md-doc :where(h5) {
-  margin: 1.4rem 0 0.4rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.008em;
-  color: var(--md-ink-soft);
-}
-
-.md-doc :where(h6) {
-  margin: 1.3rem 0 0.35rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.016em;
-  color: var(--md-ink-faint);
-}
-
-/* --------------------------------------------------------------------------
-   4. 正文与行内元素
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(p) {
-  margin: 0 0 var(--md-flow);
-}
-
-.md-doc :where(p):last-child,
-.md-doc :where(li) > :where(p):last-child {
-  margin-bottom: 0;
-}
-
-.md-doc :where(strong, b) {
-  font-weight: 660;
-  color: var(--md-ink-strong);
-}
-
-.md-doc :where(em, i) {
-  font-style: italic;
-}
-
-.md-doc :where(del, s) {
-  color: var(--md-ink-faint);
-  text-decoration-thickness: 1px;
-}
-
-.md-doc :where(mark) {
-  padding: 0 0.1em;
-  color: inherit;
-  background: linear-gradient(
-    180deg,
-    transparent 55%,
-    var(--md-mark) 55%,
-    var(--md-mark) 96%,
-    transparent 96%
-  );
-}
-
-.md-doc :where(small) {
-  font-size: 0.86em;
-  color: var(--md-ink-faint);
-}
-
-.md-doc :where(sub, sup) {
-  font-size: 0.72em;
-  line-height: 0;
-}
-
-.md-doc :where(a) {
-  color: var(--md-navy);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--md-link-line);
-  text-underline-offset: 0.2em;
-  transition: color 0.16s ease, text-decoration-color 0.16s ease;
-}
-
-.md-doc :where(a):hover {
-  color: var(--md-navy-lit);
-  text-decoration-color: currentColor;
-}
-
-.md-doc :where(a):has(> img) {
-  text-decoration: none;
-}
-
-/* 标题锚点（Pandoc / markdown-it-anchor 之类生成的） */
-.md-doc :where(.header-anchor, .anchor) {
-  margin-left: 0.35em;
-  color: var(--md-ink-faint);
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.16s ease;
-}
-
-.md-doc :where(h1, h2, h3, h4, h5, h6):hover :where(.header-anchor, .anchor) {
-  opacity: 1;
-}
-
-/* --------------------------------------------------------------------------
-   5. 列表
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(ul, ol) {
-  margin: 0 0 var(--md-flow);
-  padding-left: 1.45em;
-}
-
-.md-doc :where(ul) {
-  list-style: disc;
-}
-
-.md-doc :where(ul) :where(ul) {
-  margin: 0.35em 0 0.4em;
-  list-style: circle;
-}
-
-.md-doc :where(ol) {
-  list-style: decimal;
-}
-
-.md-doc :where(li) {
-  margin-block: 0.32em;
-  padding-left: 0.16em;
-}
-
-.md-doc :where(li)::marker {
-  color: var(--md-navy);
-}
-
-.md-doc :where(ol) :where(li)::marker {
-  font-variant-numeric: tabular-nums;
-}
-
-.md-doc :where(li) > :where(ul, ol) {
-  margin-bottom: 0.25em;
-}
-
-.md-doc :where(li) > :where(p) {
-  margin-bottom: 0.55em;
-}
-
-/* 任务列表 */
-.md-doc :where(.task-list-item) {
-  list-style: none;
-}
-
-.md-doc :where(ul):has(> .task-list-item) {
-  padding-left: 0.2em;
-}
-
-.md-doc :where(input[type="checkbox"]) {
-  width: 0.95em;
-  height: 0.95em;
-  margin-right: 0.55em;
-  vertical-align: -0.05em;
-  accent-color: var(--md-navy);
-}
-
-/* 定义列表 */
-.md-doc :where(dt) {
-  margin-top: 0.9em;
-  font-family: var(--md-font-head);
-  font-weight: 600;
-  color: var(--md-ink-strong);
-}
-
-.md-doc :where(dd) {
-  margin: 0.25em 0 0 1.3em;
-  color: var(--md-ink-soft);
-}
-
-/* --------------------------------------------------------------------------
-   6. 引用
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(blockquote) {
+/* H1：超大字号，下方居中渐隐细线 + 上方眉题装饰 */
+.markdown-body h1 {
   position: relative;
-  margin: 1.9rem 0;
-  padding: 0.12rem 0 0.12rem 1.6rem;
-  font-size: 1.02em;
-  line-height: 1.75;
-  color: var(--md-ink-soft);
+  margin: 0 0 2em;
+  padding-bottom: 0.9em;
+  font-size: 2.65em;
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--ink-950);
 }
-
-.md-doc :where(blockquote)::before {
+.markdown-body h1::after {
   content: "";
   position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(
-    180deg,
-    var(--md-navy) 0%,
-    var(--md-navy) 28%,
-    transparent 100%
-  );
-  opacity: 0.8;
-}
-
-.md-doc :where(blockquote) :where(strong) {
-  color: var(--md-ink);
-}
-
-.md-doc :where(blockquote) :where(blockquote) {
-  margin-block: 1rem;
-  font-size: 0.98em;
-}
-
-/* --------------------------------------------------------------------------
-   7. 分隔线：一条渐隐细线，正中一点微光
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(hr) {
-  height: 7px;
-  margin: clamp(2.6rem, 6vw, 3.8rem) 0;
-  border: 0;
-  background-image:
-    radial-gradient(
-      circle 1.7px at 50% 50%,
-      var(--md-navy) 0 50%,
-      transparent 51%
-    ),
-    linear-gradient(
-      90deg,
-      transparent 0%,
-      var(--md-line) 16%,
-      var(--md-line) 84%,
-      transparent 100%
-    );
-  background-position: center, center;
-  background-size: 100% 100%, 100% 1px;
-  background-repeat: no-repeat;
-}
-
-/* --------------------------------------------------------------------------
-   8. 代码：整页唯一的一块深色
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(code, kbd, samp) {
-  font-family: var(--md-font-mono);
-  font-size: 0.875em;
-  font-variant-ligatures: none;
-}
-
-.md-doc :where(:not(pre) > code) {
-  padding: 0.16em 0.4em;
-  border: 1px solid var(--md-line-soft);
-  border-radius: 3px;
-  background: var(--md-surface);
-  color: var(--md-navy);
-  white-space: break-spaces;
-  word-break: break-word;
-}
-
-.md-doc :where(pre) {
-  position: relative;
-  margin: 1.75rem 0;
-  padding: 1.15rem 1.35rem;
-  overflow-x: auto;
-  border: 1px solid var(--md-code-edge);
-  border-radius: var(--md-radius);
-  background-color: var(--md-code-bg);
-  background-image:
-    radial-gradient(120% 90% at 0% 0%, rgba(96, 150, 220, 0.15), transparent 58%),
-    radial-gradient(90% 80% at 100% 100%, rgba(38, 88, 158, 0.12), transparent 62%);
-  color: var(--md-code-ink);
-  font-size: 0.875rem;
-  line-height: 1.72;
-  tab-size: 2;
-  box-shadow: var(--md-code-shadow);
-  -webkit-overflow-scrolling: touch;
-}
-
-.md-doc :where(pre) :where(code) {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 1em;
-  white-space: inherit;
-  word-break: normal;
-}
-
-.md-doc :where(pre)::-webkit-scrollbar {
-  height: 8px;
-}
-
-.md-doc :where(pre)::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.md-doc :where(pre)::-webkit-scrollbar-thumb {
-  border-radius: 8px;
-  background: rgba(150, 180, 215, 0.26);
-}
-
-.md-doc :where(pre)::-webkit-scrollbar-thumb:hover {
-  background: rgba(150, 180, 215, 0.42);
-}
-
-.md-doc :where(kbd) {
-  padding: 0.12em 0.4em;
-  border: 1px solid var(--md-line);
-  border-bottom-width: 2px;
-  border-radius: 3px;
-  background: var(--md-paper);
-  color: var(--md-ink-soft);
-  font-size: 0.82em;
-}
-
-/* 可选的语法着色：与蓝黑同一色系，再放两处小面积冷暖对比 */
-.md-doc :where(pre) :is(.comment, .c, .c1, .cm, .cp, .cs) {
-  color: #6d87a5;
-  font-style: italic;
-}
-
-.md-doc :where(pre) :is(.keyword, .k, .kd, .kn, .kr, .kc, .kt) {
-  color: #8fb6e6;
-}
-
-.md-doc :where(pre) :is(.string, .s, .s1, .s2, .sb, .sa, .dl) {
-  color: #9ed3c0;
-}
-
-.md-doc :where(pre) :is(.number, .m, .mi, .mf, .mh, .il) {
-  color: #c9b98c;
-}
-
-.md-doc :where(pre) :is(.function, .nf, .nd, .fm, .title, .section) {
-  color: #bcd4f1;
-}
-
-.md-doc :where(pre) :is(.built_in, .ni, .nb) {
-  color: #86b0dd;
-}
-
-.md-doc :where(pre) :is(.attr, .na, .property, .nv) {
-  color: #9ec3e8;
-}
-
-.md-doc :where(pre) :is(.tag, .name, .selector-tag) {
-  color: #a9c7e8;
-}
-
-.md-doc :where(pre) :is(.operator, .punctuation, .meta) {
-  color: #93a9c2;
-}
-
-.md-doc :where(pre) :is(.literal, .boolean, .variable, .template-variable) {
-  color: #c9b98c;
-}
-
-.md-doc :where(pre) :is(.deletion) {
-  color: #d99a9a;
-}
-
-.md-doc :where(pre) :is(.addition) {
-  color: #9ed3c0;
-}
-
-/* --------------------------------------------------------------------------
-   9. 表格：只留横线，表头一层极淡的蓝
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(table) {
+  left: 0;
+  bottom: 0;
   width: 100%;
-  margin: 1.9rem 0;
-  border-collapse: collapse;
-  font-size: 0.95em;
+  height: 1px;
+  background: linear-gradient(90deg,
+              var(--blue-500) 0%,
+              var(--border) 40%,
+              transparent 100%);
+}
+
+/* H2：左竖条 + 精准字距，最像"章节"的层次 */
+.markdown-body h2 {
+  position: relative;
+  margin: 2.8em 0 1.1em;
+  padding-left: 22px;
+  font-size: 1.68em;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+.markdown-body h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 5px;
+  height: 1.05em;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--blue-400), var(--blue-600));
+  box-shadow: 0 0 18px var(--blue-glow);
+}
+
+/* H3：小圆点前缀 + 中等字重 */
+.markdown-body h3 {
+  position: relative;
+  margin: 2.2em 0 0.75em;
+  padding-left: 20px;
+  font-size: 1.26em;
+  font-weight: 680;
+  letter-spacing: -0.012em;
+  color: var(--ink-800);
+}
+.markdown-body h3::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  box-shadow: 0 0 0 4px var(--bg-tint);
+}
+
+.markdown-body h4 {
+  margin: 1.9em 0 0.6em;
+  font-size: 1.1em;
+  font-weight: 680;
+  color: var(--ink-800);
+}
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 1.6em 0 0.5em;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+/* ---------- 正文 ---------- */
+.markdown-body p {
+  margin: 0 0 1.35em;
+}
+
+.markdown-body strong {
+  font-weight: 720;
+  color: var(--ink-950);
+}
+
+.markdown-body em { color: var(--ink-600); }
+
+.markdown-body mark {
+  padding: 0.06em 0.34em;
+  color: var(--ink-950);
+  background: linear-gradient(180deg, transparent 55%, #cfe0ff 55%);
+  border-radius: 3px;
+}
+
+.markdown-body del {
+  color: var(--ink-400);
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- 链接：渐变下划线生长 ---------- */
+.markdown-body a {
+  color: var(--blue-600);
+  text-decoration: none;
+  font-weight: 520;
+  background-image: linear-gradient(90deg, var(--blue-400), var(--blue-500));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+              color 0.2s;
+}
+.markdown-body a:hover {
+  color: var(--blue-500);
+  background-size: 100% 2px;
+}
+
+/* ---------- 引用块：卡片式，左侧发光条 ---------- */
+.markdown-body blockquote {
+  position: relative;
+  margin: 2em 0;
+  padding: 1.4em 1.8em 1.4em 2em;
+  color: var(--ink-600);
+  font-size: 1.02em;
+  line-height: 1.85;
+  background: linear-gradient(135deg, var(--bg-soft), var(--bg));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-500);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: 0 10px 30px -18px rgba(13, 27, 60, 0.18);
+}
+/* 左上角引号装饰 */
+.markdown-body blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.55em;
+  top: -0.05em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--blue-400);
+  opacity: 0.35;
+}
+.markdown-body blockquote > *:last-child { margin-bottom: 0; }
+.markdown-body blockquote p { margin-bottom: 0.7em; }
+
+/* ---------- 列表 ---------- */
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 1.35em;
+  padding-left: 1.55em;
+}
+.markdown-body ul { list-style: none; }
+.markdown-body ol { list-style: decimal; }
+.markdown-body li { margin: 0.5em 0; }
+
+.markdown-body ol > li::marker {
+  color: var(--blue-500);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.md-doc :where(th) {
-  padding: 0.62rem 0.9rem 0.58rem;
-  border-bottom: 1px solid var(--md-navy);
-  background: var(--md-navy-wash);
-  color: var(--md-ink-strong);
-  font-family: var(--md-font-head);
+/* 无序列表：渐变菱形/圆点 */
+.markdown-body ul > li { position: relative; }
+.markdown-body ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.12em;
+  top: 0.78em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+.markdown-body ul ul > li::before {
+  border-radius: 2px;
+  background: transparent;
+  border: 1.8px solid var(--blue-400);
+  box-shadow: none;
+  width: 6px;
+  height: 6px;
+}
+.markdown-body ul ul,
+.markdown-body ul ol,
+.markdown-body ol ul,
+.markdown-body ol ol {
+  margin: 0.4em 0;
+  padding-left: 1.6em;
+}
+.markdown-body li:has(> input[type="checkbox"])::before { content: none; }
+.markdown-body input[type="checkbox"] {
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.6em;
+  vertical-align: -0.15em;
+  accent-color: var(--blue-500);
+  cursor: pointer;
+}
+
+/* ---------- 行内代码 ---------- */
+.markdown-body code {
+  padding: 0.2em 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--blue-600);
+  background: var(--bg-tint);
+  border: 1px solid rgba(74, 123, 240, 0.16);
+  border-radius: 6px;
+  white-space: break-spaces;
+}
+
+/* ---------- 代码块：终端窗口风 ---------- */
+.markdown-body pre {
+  position: relative;
+  margin: 2em 0;
+  padding: 3.1em 1.7em 1.5em;
+  overflow: auto;
+  background: linear-gradient(180deg, #0d1526 0%, #080e1a 100%);
+  border: 1px solid rgba(74, 123, 240, 0.14);
+  border-radius: var(--radius);
+  box-shadow:
+    0 30px 60px -32px rgba(5, 9, 18, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  tab-size: 2;
+}
+/* 顶部窗口栏 */
+.markdown-body pre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 2.3em;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+/* 红黄绿三颗窗口点 */
+.markdown-body pre::after {
+  content: "";
+  position: absolute;
+  left: 1.1em;
+  top: 0.92em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+  box-shadow:
+    18px 0 0 #ffbd2e,
+    36px 0 0 #27c93f;
+}
+
+.markdown-body pre code {
+  display: block;
+  padding: 0;
+  font-family: var(--font-mono);
   font-size: 0.88em;
-  font-weight: 600;
-  letter-spacing: 0.015em;
+  line-height: 1.8;
+  color: #c4d4f0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  white-space: pre;
+}
+.markdown-body pre::-webkit-scrollbar { width: 9px; height: 9px; }
+.markdown-body pre::-webkit-scrollbar-track { background: transparent; }
+.markdown-body pre::-webkit-scrollbar-thumb {
+  background: rgba(122, 162, 255, 0.22);
+  border-radius: 5px;
+}
+.markdown-body pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 162, 255, 0.38);
+}
+
+/* ---------- 表格：精致描边 + 表头渐变 + 行悬浮高光 ---------- */
+.markdown-body table {
+  width: 100%;
+  margin: 2em 0;
+  font-size: 0.95em;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.markdown-body thead th {
+  padding: 0.85em 1.15em;
+  font-weight: 620;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
   text-align: left;
   white-space: nowrap;
+  color: #eaf1ff;
+  background: linear-gradient(180deg, var(--ink-800), var(--ink-900));
+  border: none;
 }
-
-.md-doc :where(td) {
-  padding: 0.64rem 0.9rem;
-  border-bottom: 1px solid var(--md-line-soft);
+.markdown-body tbody td {
+  padding: 0.78em 1.15em;
+  color: var(--ink-700);
+  border-top: 1px solid var(--border);
   vertical-align: top;
 }
-
-.md-doc :where(tbody) :where(tr):last-child :where(td) {
-  border-bottom-color: var(--md-line);
+.markdown-body tbody tr:nth-child(even) { background: var(--bg-soft); }
+.markdown-body tbody tr {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.markdown-body tbody tr:hover {
+  background: var(--bg-tint);
+  box-shadow: inset 3px 0 0 var(--blue-400);
 }
 
-.md-doc :where(tbody) :where(tr):hover {
-  background: var(--md-navy-wash);
-}
-
-.md-doc :where(table) :where(code) {
-  font-size: 0.84em;
-}
-
-/* 对齐（markdown-it / GFM 会输出 style 或 class） */
-.md-doc :where(th, td)[align="right"],
-.md-doc :where(th, td).align-right {
-  text-align: right;
-}
-
-.md-doc :where(th, td)[align="center"],
-.md-doc :where(th, td).align-center {
-  text-align: center;
-}
-
-/* --------------------------------------------------------------------------
-   10. 图片与媒体
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(img, video, iframe) {
+/* ---------- 图片 ---------- */
+.markdown-body img,
+.markdown-body video {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 2rem auto;
-  border-radius: var(--md-radius);
+  margin: 2.2em auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgba(13, 27, 60, 0.32);
 }
-
-.md-doc :where(img) {
-  box-shadow: var(--md-shadow-img);
-}
-
-.md-doc :where(figure) {
-  margin: 2rem 0;
-}
-
-.md-doc :where(figure) :where(img) {
-  margin-bottom: 0.85rem;
-}
-
-.md-doc :where(figcaption) {
-  margin-top: -0.35rem;
-  color: var(--md-ink-faint);
+.markdown-body figure { margin: 2.2em 0; }
+.markdown-body figure img { margin: 0 auto; }
+.markdown-body figcaption {
+  margin-top: 0.9em;
   font-size: 0.86em;
-  line-height: 1.6;
+  color: var(--ink-400);
   text-align: center;
+  letter-spacing: 0.02em;
 }
 
-/* --------------------------------------------------------------------------
-   11. 折叠块、脚注等零散结构
-   -------------------------------------------------------------------------- */
-
-.md-doc :where(details) {
-  margin: 1.5rem 0;
-  padding: 0.85rem 1.1rem;
-  border: 1px solid var(--md-line);
-  border-radius: var(--md-radius);
-  background: var(--md-surface);
+/* ---------- 分隔线：居中菱形点缀 ---------- */
+.markdown-body hr {
+  position: relative;
+  height: 1px;
+  margin: 3.5em 0;
+  border: none;
+  background: linear-gradient(90deg,
+              transparent,
+              var(--border-strong) 30%,
+              var(--border-strong) 70%,
+              transparent);
+}
+.markdown-body hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--bg);
+  border: 1.5px solid var(--blue-400);
 }
 
-.md-doc :where(details)[open] {
-  padding-bottom: 1rem;
+/* ---------- kbd ---------- */
+.markdown-body kbd {
+  display: inline-block;
+  padding: 0.16em 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: var(--ink-700);
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(13, 27, 60, 0.06);
 }
 
-.md-doc :where(summary) {
+/* ---------- 折叠块 ---------- */
+.markdown-body details {
+  margin: 1.8em 0;
+  padding: 1em 1.4em;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.markdown-body summary {
+  font-weight: 620;
+  color: var(--ink-800);
   cursor: pointer;
-  font-family: var(--md-font-head);
-  font-weight: 600;
-  color: var(--md-ink-strong);
+  list-style: none;
+}
+.markdown-body summary::-webkit-details-marker { display: none; }
+.markdown-body summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  margin-right: 0.4em;
+  color: var(--blue-500);
+  transition: transform 0.22s ease;
+}
+.markdown-body details[open] summary::before { transform: rotate(90deg); }
+.markdown-body details[open] summary {
+  margin-bottom: 1em;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid var(--border);
 }
 
-.md-doc :where(summary)::marker {
-  color: var(--md-navy);
-}
-
-.md-doc :where(details) > :where(p):last-child {
-  margin-top: 0.7em;
-}
-
-/* 脚注 */
-.md-doc :where(.footnotes, .footnote-definition) {
-  margin-top: 3rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--md-line);
-  font-size: 0.9em;
-  color: var(--md-ink-soft);
-}
-
-.md-doc :where(sup):has(> a[href^="#"]) {
-  line-height: 0;
-}
-
-/* 目录（若渲染器输出 TOC） */
-.md-doc :where(.toc, nav[role="doc-toc"]) {
-  margin: 1.8rem 0 2.4rem;
-  padding: 1rem 1.2rem;
-  border-left: 2px solid var(--md-line);
-  font-size: 0.94em;
-  color: var(--md-ink-soft);
-}
-
-.md-doc :where(.toc) :where(ul) {
-  margin-block: 0.3em;
-}
-
-/* --------------------------------------------------------------------------
-   12. 可选增强类
-   -------------------------------------------------------------------------- */
-
-/* 章节编号：仅在文档确实是章节序列时使用 */
-.md-doc--numbered {
-  counter-reset: md-h2;
-}
-
-.md-doc--numbered :where(h2) {
-  counter-increment: md-h2;
-  counter-reset: md-h3;
-}
-
-.md-doc--numbered :where(h2)::before {
-  content: counter(md-h2, decimal-leading-zero);
-  margin-right: 0.62em;
-  color: var(--md-ink-faint);
-  font-size: 0.7em;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  vertical-align: 0.14em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* 首字下沉：西文效果佳，中文慎用 */
-.md-doc--dropcap > :where(h1:first-child + p, p:first-of-type)::first-letter {
-  float: left;
-  padding: 0.06em 0.14em 0 0;
-  font-family: var(--md-font-head);
-  font-size: 3.1em;
-  font-weight: 600;
-  line-height: 0.94;
-  color: var(--md-navy);
-}
-
-/* --------------------------------------------------------------------------
-   13. 小屏
-   -------------------------------------------------------------------------- */
-
-@media (max-width: 640px) {
-  .md-doc {
-    --md-fs-body: 1rem;
-    --md-lh-body: 1.75;
-    padding-inline: 1.25rem;
+/* ---------- 窄屏 ---------- */
+@media (max-width: 720px) {
+  .markdown-body {
+    padding: 44px 20px 80px;
+    font-size: 16px;
+    line-height: 1.85;
   }
-
-  .md-doc :where(h2) {
-    margin-top: 2.5rem;
-    font-size: 1.3rem;
+  .markdown-body h1 { font-size: 2em; }
+  .markdown-body h2 { font-size: 1.42em; }
+  .markdown-body pre {
+    padding: 2.9em 1.15em 1.2em;
+    border-radius: 12px;
   }
-
-  .md-doc > h1:first-child + p {
-    font-size: 1.06em;
-  }
-
-  .md-doc :where(pre) {
-    margin-inline: -0.15rem;
-    padding: 1rem 1.05rem;
-    font-size: 0.82rem;
-  }
-
-  .md-doc :where(table) {
-    display: block;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-
-  .md-doc :where(blockquote) {
-    padding-left: 1.15rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   14. 动效收敛
-   -------------------------------------------------------------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .md-doc *,
-  .md-doc *::before,
-  .md-doc *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   15. 打印：深色窗改为浅底，油墨省一点
-   -------------------------------------------------------------------------- */
-
-@media print {
-  .md-doc {
-    --md-paper: #fff;
-    --md-ink-strong: #000;
-    --md-ink: #1a1a1a;
-    --md-ink-soft: #444;
-    --md-ink-faint: #666;
-    --md-navy: #143a66;
-    --md-line: #d5dae2;
-    --md-line-soft: #e7eaef;
-    --md-navy-wash: rgba(20, 58, 102, 0.06);
-
-    max-width: none;
-    padding: 0;
-    font-size: 11.5pt;
-    line-height: 1.62;
-  }
-
-  .md-doc :where(pre) {
-    border: 1px solid #cfd6e0;
-    background: #f6f8fb;
-    background-image: none;
-    box-shadow: none;
-    color: #16233a;
-    font-size: 9.5pt;
-  }
-
-  .md-doc :where(pre) :is(.comment, .c, .c1, .cm) { color: #5d6b7d; }
-  .md-doc :where(pre) :is(.keyword, .k, .kd, .kn, .kr) { color: #24497c; }
-  .md-doc :where(pre) :is(.string, .s, .s1, .s2) { color: #1f6b56; }
-  .md-doc :where(pre) :is(.number, .m, .mi, .mf) { color: #7a5c1f; }
-  .md-doc :where(pre) :is(.function, .nf, .nd, .title) { color: #143a66; }
-
-  .md-doc :where(img) {
-    box-shadow: none;
-    border: 1px solid #e6e9ef;
-  }
-
-  .md-doc :where(a) {
-    color: #143a66;
-    text-decoration: underline;
-  }
-
-  .md-doc :where(h1, h2, h3, h4, h5, h6) {
-    break-after: avoid;
-    color: #000;
-  }
-
-  .md-doc :where(pre, table, blockquote, figure, img) {
-    break-inside: avoid;
-  }
-
-  .md-doc :where(tbody) :where(tr):hover {
-    background: none;
-  }
-
-  .md-doc :where(thead) {
-    display: table-header-group;
-  }
+  .markdown-body table { font-size: 0.9em; }
 }
