@@ -1,223 +1,225 @@
 /* ============================================================
-   Markdown 唯美大气主题 · 蓝黑主调
+   Markdown · "Deep Blue" 唯美大气主题
    用法：<article class="markdown-body"> ... </article>
-   深色模式：<article class="markdown-body dark"> ... </article>
    ============================================================ */
 
-/* ---------- 设计令牌 ---------- */
 .markdown-body {
-  /* 蓝黑色阶 */
-  --md-ink-900: #080d19;
-  --md-ink-800: #0f1729;
-  --md-ink-700: #1a2438;
-  --md-ink-600: #2a3a55;
-  --md-ink-500: #4a5b78;
-  --md-ink-400: #6b7c99;
-  --md-ink-300: #9aa8bf;
-  --md-ink-200: #c8d2e0;
-  --md-ink-100: #e4eaf3;
-  --md-ink-50:  #f2f5fa;
+  /* —— 蓝黑色阶 —— */
+  --ink-950: #050912;
+  --ink-900: #0a1120;
+  --ink-800: #111c33;
+  --ink-700: #1b2a47;
+  --ink-600: #2c3f63;
+  --ink-500: #4a5f87;
+  --ink-400: #7488a8;
+  --ink-300: #a3b3cc;
+  --ink-200: #cbd6e6;
+  --ink-100: #e6ecf5;
+  --ink-50:  #f4f7fc;
 
-  /* 主蓝 */
-  --md-accent:        #1e3a8a;
-  --md-accent-bright: #2f5fd0;
-  --md-accent-soft:   #e6ecfa;
-  --md-accent-glow:   rgba(47, 95, 208, 0.18);
+  /* —— 主蓝 —— */
+  --blue-600: #1d3fae;
+  --blue-500: #2957d6;
+  --blue-400: #4a7bf0;
+  --blue-300: #7aa2ff;
+  --blue-glow: rgba(74, 123, 240, 0.22);
 
-  /* 表面与描边 */
-  --md-bg:      #ffffff;
-  --md-bg-soft: #f7f9fc;
-  --md-border:  #e3e9f2;
+  --bg:        #ffffff;
+  --bg-soft:   #f6f9fe;
+  --bg-tint:   #eef3fc;
+  --border:    #e2e9f4;
+  --border-strong: #ccd8ea;
 
-  /* 行内代码 */
-  --md-code-inline-color: #16305e;
-  --md-code-inline-bg:    #e6ecfa;
+  --radius:   16px;
+  --radius-sm: 10px;
 
-  /* 代码块 */
-  --md-pre-bg:    #0b1220;
-  --md-pre-color: #c2d2ec;
-
-  /* 表头 */
-  --md-th-bg:    linear-gradient(180deg, #0f1729, #1a2438);
-  --md-th-color: #e8eefb;
-
-  /* 尺度 */
-  --md-radius: 12px;
-  --md-radius-sm: 7px;
-  --md-font: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei",
-             system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --md-font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
-                  "Courier New", monospace;
+  --font: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei",
+          system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Consolas,
+               "Courier New", monospace;
 }
 
-/* ---------- 容器 ---------- */
+/* ---------- 容器：带极淡光晕与上方留白 ---------- */
 .markdown-body {
   box-sizing: border-box;
-  max-width: 880px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 64px 36px 100px;
+  padding: 80px 40px 120px;
 
-  background: var(--md-bg);
-  color: var(--md-ink-700);
-  font-family: var(--md-font);
-  font-size: 16.5px;
-  line-height: 1.85;
-  letter-spacing: 0.012em;
+  color: var(--ink-700);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  overflow-wrap: break-word;
+
+  /* 页面氛围：顶部一抹极淡蓝光 */
+  background:
+    radial-gradient(1200px 400px at 50% -120px,
+                    rgba(74, 123, 240, 0.08), transparent 70%),
+    var(--bg);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-wrap: break-word;
-  word-break: break-word;
 }
 
-.markdown-body > *:first-child { margin-top: 0 !important; }
-.markdown-body > *:last-child  { margin-bottom: 0 !important; }
+.markdown-body > *:first-child { margin-top: 0; }
+.markdown-body > *:last-child  { margin-bottom: 0; }
 
 /* ---------- 标题 ---------- */
-.markdown-body h1,
-.markdown-body h2,
-.markdown-body h3,
-.markdown-body h4,
-.markdown-body h5,
-.markdown-body h6 {
-  color: var(--md-ink-900);
-  font-weight: 680;
-  line-height: 1.35;
-  scroll-margin-top: 90px;
-}
 
-/* H1：底部渐变短线，像一枚书签 */
+/* H1：超大字号，下方居中渐隐细线 + 上方眉题装饰 */
 .markdown-body h1 {
   position: relative;
-  margin: 0 0 1.15em;
-  padding-bottom: 0.55em;
-  font-size: 2.15em;
-  letter-spacing: -0.022em;
+  margin: 0 0 2em;
+  padding-bottom: 0.9em;
+  font-size: 2.65em;
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--ink-950);
 }
 .markdown-body h1::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 76px;
-  height: 3px;
-  border-radius: 3px;
+  width: 100%;
+  height: 1px;
   background: linear-gradient(90deg,
-              var(--md-accent) 0%,
-              var(--md-accent-bright) 55%,
+              var(--blue-500) 0%,
+              var(--border) 40%,
               transparent 100%);
 }
 
-/* H2：左侧发光竖条 */
+/* H2：左竖条 + 精准字距，最像"章节"的层次 */
 .markdown-body h2 {
   position: relative;
-  margin: 2.4em 0 0.9em;
-  padding-left: 18px;
-  font-size: 1.52em;
-  letter-spacing: -0.012em;
+  margin: 2.8em 0 1.1em;
+  padding-left: 22px;
+  font-size: 1.68em;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
 }
 .markdown-body h2::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.2em;
-  width: 4px;
+  top: 0.22em;
+  width: 5px;
   height: 1.05em;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--md-accent-bright), var(--md-accent));
-  box-shadow: 0 0 14px var(--md-accent-glow);
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--blue-400), var(--blue-600));
+  box-shadow: 0 0 18px var(--blue-glow);
 }
 
-/* H3：短横线点缀 */
+/* H3：小圆点前缀 + 中等字重 */
 .markdown-body h3 {
-  margin: 1.9em 0 0.7em;
-  font-size: 1.24em;
-  font-weight: 650;
-  color: var(--md-ink-800);
+  position: relative;
+  margin: 2.2em 0 0.75em;
+  padding-left: 20px;
+  font-size: 1.26em;
+  font-weight: 680;
+  letter-spacing: -0.012em;
+  color: var(--ink-800);
+}
+.markdown-body h3::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--blue-400);
+  box-shadow: 0 0 0 4px var(--bg-tint);
 }
 
 .markdown-body h4 {
-  margin: 1.6em 0 0.6em;
-  font-size: 1.08em;
-  font-weight: 650;
-  color: var(--md-ink-800);
+  margin: 1.9em 0 0.6em;
+  font-size: 1.1em;
+  font-weight: 680;
+  color: var(--ink-800);
 }
-
 .markdown-body h5,
 .markdown-body h6 {
-  margin: 1.4em 0 0.5em;
-  font-size: 0.96em;
-  font-weight: 650;
-  letter-spacing: 0.04em;
+  margin: 1.6em 0 0.5em;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--md-ink-500);
+  color: var(--ink-400);
 }
 
-/* ---------- 段落与文本 ---------- */
+/* ---------- 正文 ---------- */
 .markdown-body p {
-  margin: 0 0 1.2em;
+  margin: 0 0 1.35em;
 }
 
 .markdown-body strong {
-  font-weight: 680;
-  color: var(--md-ink-900);
+  font-weight: 720;
+  color: var(--ink-950);
 }
 
-.markdown-body em {
-  color: var(--md-ink-600);
-}
-
-.markdown-body del {
-  color: var(--md-ink-400);
-  text-decoration-thickness: 1.5px;
-}
+.markdown-body em { color: var(--ink-600); }
 
 .markdown-body mark {
-  padding: 0.05em 0.32em;
-  color: var(--md-ink-900);
-  background: linear-gradient(180deg, transparent 58%, #cfe0ff 58%);
-  border-radius: 2px;
-}
-
-.markdown-body sup,
-.markdown-body sub {
-  font-size: 0.75em;
-  line-height: 0;
-}
-
-/* ---------- 链接：渐变下划线生长动效 ---------- */
-.markdown-body a {
-  color: var(--md-accent);
-  text-decoration: none;
-  background-image: linear-gradient(90deg,
-                    var(--md-accent-bright),
-                    var(--md-accent-bright));
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 0% 1.5px;
-  transition: background-size 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
-              color 0.2s ease;
-}
-.markdown-body a:hover {
-  color: var(--md-accent-bright);
-  background-size: 100% 1.5px;
-}
-.markdown-body a:focus-visible {
-  outline: 2px solid var(--md-accent-bright);
-  outline-offset: 3px;
+  padding: 0.06em 0.34em;
+  color: var(--ink-950);
+  background: linear-gradient(180deg, transparent 55%, #cfe0ff 55%);
   border-radius: 3px;
 }
 
-/* ---------- 引用块 ---------- */
+.markdown-body del {
+  color: var(--ink-400);
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- 链接：渐变下划线生长 ---------- */
+.markdown-body a {
+  color: var(--blue-600);
+  text-decoration: none;
+  font-weight: 520;
+  background-image: linear-gradient(90deg, var(--blue-400), var(--blue-500));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+              color 0.2s;
+}
+.markdown-body a:hover {
+  color: var(--blue-500);
+  background-size: 100% 2px;
+}
+
+/* ---------- 引用块：卡片式，左侧发光条 ---------- */
 .markdown-body blockquote {
   position: relative;
-  margin: 1.7em 0;
-  padding: 1.05em 1.5em;
-  color: var(--md-ink-600);
-  background: linear-gradient(90deg, var(--md-bg-soft) 0%, transparent 100%);
-  border-left: 3px solid var(--md-accent);
-  border-radius: 0 var(--md-radius-sm) var(--md-radius-sm) 0;
+  margin: 2em 0;
+  padding: 1.4em 1.8em 1.4em 2em;
+  color: var(--ink-600);
+  font-size: 1.02em;
+  line-height: 1.85;
+  background: linear-gradient(135deg, var(--bg-soft), var(--bg));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue-500);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  box-shadow: 0 10px 30px -18px rgba(13, 27, 60, 0.18);
+}
+/* 左上角引号装饰 */
+.markdown-body blockquote::before {
+  content: "\201C";
+  position: absolute;
+  left: 0.55em;
+  top: -0.05em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--blue-400);
+  opacity: 0.35;
 }
 .markdown-body blockquote > *:last-child { margin-bottom: 0; }
 .markdown-body blockquote p { margin-bottom: 0.7em; }
@@ -225,216 +227,241 @@
 /* ---------- 列表 ---------- */
 .markdown-body ul,
 .markdown-body ol {
-  margin: 0 0 1.2em;
-  padding-left: 1.35em;
+  margin: 0 0 1.35em;
+  padding-left: 1.55em;
 }
 .markdown-body ul { list-style: none; }
 .markdown-body ol { list-style: decimal; }
-
-.markdown-body li { margin: 0.42em 0; }
+.markdown-body li { margin: 0.5em 0; }
 
 .markdown-body ol > li::marker {
-  color: var(--md-accent-bright);
-  font-weight: 650;
+  color: var(--blue-500);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-/* 无序列表：实心圆点 */
-.markdown-body ul > li {
-  position: relative;
-}
+/* 无序列表：渐变菱形/圆点 */
+.markdown-body ul > li { position: relative; }
 .markdown-body ul > li::before {
   content: "";
   position: absolute;
-  left: -1.02em;
-  top: 0.72em;
+  left: -1.12em;
+  top: 0.78em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+.markdown-body ul ul > li::before {
+  border-radius: 2px;
+  background: transparent;
+  border: 1.8px solid var(--blue-400);
+  box-shadow: none;
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--md-accent-bright);
-  opacity: 0.8;
 }
-
-/* 嵌套无序列表：空心方块，制造层次 */
-.markdown-body ul ul > li::before {
-  border-radius: 1.5px;
-  background: transparent;
-  border: 1.5px solid var(--md-accent-bright);
-  opacity: 0.6;
-}
-
-/* 嵌套列表更紧凑 */
 .markdown-body ul ul,
 .markdown-body ul ol,
 .markdown-body ol ul,
 .markdown-body ol ol {
-  margin: 0.35em 0;
-  padding-left: 1.5em;
+  margin: 0.4em 0;
+  padding-left: 1.6em;
 }
-
-/* 任务列表：去掉自定义圆点 */
 .markdown-body li:has(> input[type="checkbox"])::before { content: none; }
 .markdown-body input[type="checkbox"] {
-  width: 1em;
-  height: 1em;
-  margin-right: 0.55em;
-  vertical-align: -0.12em;
-  accent-color: var(--md-accent-bright);
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.6em;
+  vertical-align: -0.15em;
+  accent-color: var(--blue-500);
   cursor: pointer;
 }
 
 /* ---------- 行内代码 ---------- */
 .markdown-body code {
-  padding: 0.18em 0.44em;
-  font-family: var(--md-font-mono);
-  font-size: 0.875em;
-  color: var(--md-code-inline-color);
-  background: var(--md-code-inline-bg);
-  border: 1px solid rgba(47, 95, 208, 0.14);
-  border-radius: 5px;
+  padding: 0.2em 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--blue-600);
+  background: var(--bg-tint);
+  border: 1px solid rgba(74, 123, 240, 0.16);
+  border-radius: 6px;
   white-space: break-spaces;
 }
 
-/* ---------- 代码块 ---------- */
+/* ---------- 代码块：终端窗口风 ---------- */
 .markdown-body pre {
   position: relative;
-  margin: 1.6em 0;
-  padding: 1.3em 1.5em;
+  margin: 2em 0;
+  padding: 3.1em 1.7em 1.5em;
   overflow: auto;
-  background: var(--md-pre-bg);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: var(--md-radius);
+  background: linear-gradient(180deg, #0d1526 0%, #080e1a 100%);
+  border: 1px solid rgba(74, 123, 240, 0.14);
+  border-radius: var(--radius);
   box-shadow:
-    0 20px 44px -24px rgba(8, 13, 25, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    0 30px 60px -32px rgba(5, 9, 18, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 1px 0 rgba(255, 255, 255, 0.05) inset;
   tab-size: 2;
 }
+/* 顶部窗口栏 */
+.markdown-body pre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 2.3em;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+/* 红黄绿三颗窗口点 */
+.markdown-body pre::after {
+  content: "";
+  position: absolute;
+  left: 1.1em;
+  top: 0.92em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+  box-shadow:
+    18px 0 0 #ffbd2e,
+    36px 0 0 #27c93f;
+}
+
 .markdown-body pre code {
   display: block;
   padding: 0;
-  font-family: var(--md-font-mono);
-  font-size: 0.875em;
-  line-height: 1.78;
-  color: var(--md-pre-color);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  line-height: 1.8;
+  color: #c4d4f0;
   background: none;
   border: none;
   border-radius: 0;
   white-space: pre;
 }
-
-/* 代码块滚动条 */
-.markdown-body pre::-webkit-scrollbar { width: 8px; height: 8px; }
+.markdown-body pre::-webkit-scrollbar { width: 9px; height: 9px; }
 .markdown-body pre::-webkit-scrollbar-track { background: transparent; }
 .markdown-body pre::-webkit-scrollbar-thumb {
-  background: rgba(200, 214, 240, 0.2);
-  border-radius: 4px;
+  background: rgba(122, 162, 255, 0.22);
+  border-radius: 5px;
 }
 .markdown-body pre::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 214, 240, 0.34);
+  background: rgba(122, 162, 255, 0.38);
 }
 
-/* ---------- 表格 ---------- */
+/* ---------- 表格：精致描边 + 表头渐变 + 行悬浮高光 ---------- */
 .markdown-body table {
   width: 100%;
-  margin: 1.7em 0;
+  margin: 2em 0;
   font-size: 0.95em;
   border-collapse: separate;
   border-spacing: 0;
-  border: 1px solid var(--md-border);
-  border-radius: var(--md-radius);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
-
 .markdown-body thead th {
-  padding: 0.78em 1.05em;
-  color: var(--md-th-color);
-  font-weight: 600;
+  padding: 0.85em 1.15em;
+  font-weight: 620;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
   text-align: left;
   white-space: nowrap;
-  background: var(--md-th-bg);
+  color: #eaf1ff;
+  background: linear-gradient(180deg, var(--ink-800), var(--ink-900));
   border: none;
 }
-
 .markdown-body tbody td {
-  padding: 0.72em 1.05em;
-  color: var(--md-ink-700);
-  border-top: 1px solid var(--md-border);
+  padding: 0.78em 1.15em;
+  color: var(--ink-700);
+  border-top: 1px solid var(--border);
   vertical-align: top;
 }
-
-.markdown-body tbody tr:nth-child(even) {
-  background: var(--md-bg-soft);
-}
+.markdown-body tbody tr:nth-child(even) { background: var(--bg-soft); }
 .markdown-body tbody tr {
-  transition: background-color 0.18s ease;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .markdown-body tbody tr:hover {
-  background: var(--md-accent-soft);
+  background: var(--bg-tint);
+  box-shadow: inset 3px 0 0 var(--blue-400);
 }
 
-/* ---------- 图片与媒体 ---------- */
+/* ---------- 图片 ---------- */
 .markdown-body img,
 .markdown-body video {
   display: block;
   max-width: 100%;
   height: auto;
-  margin: 1.9em auto;
-  border-radius: var(--md-radius);
-  box-shadow: 0 24px 48px -26px rgba(8, 13, 25, 0.52);
+  margin: 2.2em auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -30px rgba(13, 27, 60, 0.32);
 }
-
-.markdown-body figure {
-  margin: 1.9em 0;
-}
-.markdown-body figure img {
-  margin: 0 auto;
-}
+.markdown-body figure { margin: 2.2em 0; }
+.markdown-body figure img { margin: 0 auto; }
 .markdown-body figcaption {
-  margin-top: 0.8em;
+  margin-top: 0.9em;
   font-size: 0.86em;
-  color: var(--md-ink-400);
+  color: var(--ink-400);
   text-align: center;
   letter-spacing: 0.02em;
 }
 
-/* ---------- 分隔线 ---------- */
+/* ---------- 分隔线：居中菱形点缀 ---------- */
 .markdown-body hr {
+  position: relative;
   height: 1px;
-  margin: 2.8em 0;
+  margin: 3.5em 0;
   border: none;
   background: linear-gradient(90deg,
               transparent,
-              var(--md-ink-200) 22%,
-              var(--md-ink-200) 78%,
+              var(--border-strong) 30%,
+              var(--border-strong) 70%,
               transparent);
 }
+.markdown-body hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--bg);
+  border: 1.5px solid var(--blue-400);
+}
 
-/* ---------- 键盘键 / 高亮 ---------- */
+/* ---------- kbd ---------- */
 .markdown-body kbd {
   display: inline-block;
-  padding: 0.16em 0.48em;
-  font-family: var(--md-font-mono);
+  padding: 0.16em 0.5em;
+  font-family: var(--font-mono);
   font-size: 0.8em;
   line-height: 1.4;
-  color: var(--md-ink-700);
+  color: var(--ink-700);
   background: #fff;
-  border: 1px solid var(--md-border);
+  border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
-  border-radius: 5px;
-  box-shadow: 0 1px 0 rgba(8, 13, 25, 0.06);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(13, 27, 60, 0.06);
 }
 
 /* ---------- 折叠块 ---------- */
 .markdown-body details {
-  margin: 1.5em 0;
-  padding: 0.9em 1.2em;
-  background: var(--md-bg-soft);
-  border: 1px solid var(--md-border);
-  border-radius: var(--md-radius-sm);
+  margin: 1.8em 0;
+  padding: 1em 1.4em;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 .markdown-body summary {
-  font-weight: 600;
-  color: var(--md-ink-800);
+  font-weight: 620;
+  color: var(--ink-800);
   cursor: pointer;
   list-style: none;
 }
@@ -443,94 +470,29 @@
   content: "▸";
   display: inline-block;
   width: 1em;
-  margin-right: 0.35em;
-  color: var(--md-accent-bright);
+  margin-right: 0.4em;
+  color: var(--blue-500);
   transition: transform 0.22s ease;
 }
-.markdown-body details[open] summary::before {
-  transform: rotate(90deg);
-}
+.markdown-body details[open] summary::before { transform: rotate(90deg); }
 .markdown-body details[open] summary {
-  margin-bottom: 0.9em;
-  padding-bottom: 0.7em;
-  border-bottom: 1px solid var(--md-border);
+  margin-bottom: 1em;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid var(--border);
 }
 
-/* ============================================================
-   深色模式（可选）：<article class="markdown-body dark">
-   ============================================================ */
-.markdown-body.dark {
-  --md-ink-900: #f3f7ff;
-  --md-ink-800: #dde7f8;
-  --md-ink-700: #c3cfe6;
-  --md-ink-600: #9dabc6;
-  --md-ink-500: #7b8aa7;
-  --md-ink-400: #64728e;
-  --md-ink-300: #4a5772;
-  --md-ink-200: #2b3752;
-  --md-ink-100: #1d2740;
-  --md-ink-50:  #141c2e;
-
-  --md-accent:        #6f9bff;
-  --md-accent-bright: #9bbcff;
-  --md-accent-soft:   rgba(63, 111, 224, 0.16);
-  --md-accent-glow:   rgba(111, 155, 255, 0.28);
-
-  --md-bg:      #070b14;
-  --md-bg-soft: #0d1422;
-  --md-border:  #1b2540;
-
-  --md-code-inline-color: #a8c4ff;
-  --md-code-inline-bg:    rgba(63, 111, 224, 0.16);
-
-  --md-pre-bg:    #0a1020;
-  --md-pre-color: #b8c9e6;
-
-  --md-th-bg:    linear-gradient(180deg, #16223a, #1d2c49);
-  --md-th-color: #dbe6f9;
-}
-
-.markdown-body.dark pre {
-  border-color: rgba(255, 255, 255, 0.06);
-  box-shadow:
-    0 20px 44px -24px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-.markdown-body.dark kbd {
-  background: #101a2c;
-}
-
-.markdown-body.dark img,
-.markdown-body.dark video {
-  box-shadow: 0 24px 48px -26px rgba(0, 0, 0, 0.85);
-}
-
-/* ---------- 窄屏适配 ---------- */
+/* ---------- 窄屏 ---------- */
 @media (max-width: 720px) {
   .markdown-body {
-    padding: 36px 20px 72px;
+    padding: 44px 20px 80px;
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.85;
   }
-  .markdown-body h1 { font-size: 1.78em; }
-  .markdown-body h2 { font-size: 1.36em; }
-  .markdown-body pre { padding: 1.05em 1.1em; border-radius: 10px; }
-  .markdown-body table { font-size: 0.9em; }
-}
-
-/* ---------- 打印友好 ---------- */
-@media print {
-  .markdown-body {
-    max-width: none;
-    padding: 0;
-    color: #000;
-  }
+  .markdown-body h1 { font-size: 2em; }
+  .markdown-body h2 { font-size: 1.42em; }
   .markdown-body pre {
-    background: #f5f7fa;
-    color: #1a2438;
-    box-shadow: none;
+    padding: 2.9em 1.15em 1.2em;
+    border-radius: 12px;
   }
-  .markdown-body pre code { color: #1a2438; }
-  .markdown-body a { color: #1e3a8a; }
+  .markdown-body table { font-size: 0.9em; }
 }
