@@ -424,3 +424,314 @@ body {
         padding: 36px 20px;
     }
 }
+/* ==========================================================================
+   新增：通用 HTML 元素科幻拟物化扩展样式 (直接追加到 style.css 末尾)
+   ========================================================================== */
+
+/* ==================== 1. 文本排版与链接 ==================== */
+p {
+    margin-bottom: 1rem;
+}
+
+a:not(.neo-btn):not(.contact-pill) {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:not(.neo-btn):not(.contact-pill):hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+strong, b {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 荧光笔高亮效果 <mark> */
+mark {
+    background: rgba(0, 243, 255, 0.15);
+    color: var(--neon-cyan);
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+/* ==================== 2. 列表样式 (ul / ol) ==================== */
+ul, ol {
+    margin: 0 0 1.2rem 1.4rem;
+    color: var(--text-muted);
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+ul li::marker {
+    color: var(--neon-cyan);
+}
+
+ol li::marker {
+    color: var(--neon-purple);
+    font-family: 'Orbitron', monospace;
+    font-weight: bold;
+}
+
+/* ==================== 3. 科幻全息引用块 (blockquote) ==================== */
+blockquote {
+    margin: 1.5rem 0;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: var(--bg-base);
+    border-left: 4px solid var(--neon-cyan);
+    color: var(--text-main);
+    font-style: italic;
+    /* 内凹槽拟物投影 */
+    box-shadow: 
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+/* ==================== 4. 代码块与行内代码 (code / pre) ==================== */
+code {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+    color: var(--neon-cyan);
+    background: rgba(11, 13, 19, 0.8);
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 243, 255, 0.15);
+}
+
+pre {
+    margin: 1.5rem 0;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--bg-base);
+    overflow-x: auto;
+    border: 1px solid rgba(157, 78, 221, 0.25);
+    box-shadow: 
+        inset 6px 6px 12px var(--shadow-dark),
+        inset -4px -4px 10px var(--shadow-light);
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+/* ==================== 5. 表单元素 (input, textarea, select, button) ==================== */
+label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+input[type="url"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+    /* 拟物内凹输入框质感 */
+    box-shadow: 
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+    transition: all 0.35s var(--smooth-ease);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: rgba(0, 243, 255, 0.5);
+    box-shadow: 
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light),
+        0 0 12px rgba(0, 243, 255, 0.2);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* 复选框与单选框自定义发光开关 */
+input[type="checkbox"],
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--bg-base);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        inset 2px 2px 5px var(--shadow-dark),
+        inset -2px -2px 5px var(--shadow-light);
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+input[type="checkbox"] {
+    border-radius: 6px;
+}
+
+input[type="radio"] {
+    border-radius: 50%;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+    background: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+}
+
+/* 原生 <button> 与提交按钮 */
+button,
+input[type="submit"],
+input[type="button"] {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 11px 24px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 
+        6px 6px 12px var(--shadow-dark),
+        -5px -5px 10px var(--shadow-light);
+    transition: all 0.3s var(--smooth-ease);
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    color: var(--neon-cyan);
+    border-color: rgba(0, 243, 255, 0.35);
+    box-shadow: 
+        6px 6px 14px var(--shadow-dark),
+        -5px -5px 12px var(--shadow-light),
+        0 0 14px rgba(0, 243, 255, 0.25);
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+    transform: scale(0.97);
+    box-shadow: 
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+/* ==================== 6. 数据表格 (table) ==================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 
+        8px 8px 18px var(--shadow-dark),
+        -6px -6px 16px var(--shadow-light);
+}
+
+thead {
+    background: rgba(0, 243, 255, 0.08);
+    border-bottom: 1px solid rgba(0, 243, 255, 0.25);
+}
+
+th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Orbitron', 'Noto Sans SC', sans-serif;
+    font-size: 0.88rem;
+    color: var(--neon-cyan);
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 13px 18px;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 0.92rem;
+}
+
+tbody tr {
+    transition: background 0.25s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+tbody tr:hover td {
+    color: var(--text-main);
+}
+
+/* ==================== 7. 图片与能量分割线 (img / hr) ==================== */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 
+        8px 8px 16px var(--shadow-dark),
+        -6px -6px 14px var(--shadow-light);
+}
+
+hr {
+    border: none;
+    height: 2px;
+    margin: 2.5rem 0;
+    background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.5), rgba(157, 78, 221, 0.5), transparent);
+}
+
+/* ==================== 8. 浏览器滚动条与文本选中高亮 ==================== */
+::selection {
+    background: rgba(0, 243, 255, 0.28);
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #283044;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
