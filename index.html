@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>css样式引用</title>
+    <title>HTML元素陈列</title>
     <link rel="stylesheet" href="https://alankejibpb.github.io/css/style.css">
     		<style>
 			body {
@@ -25,42 +25,910 @@
   <body>
     <div class="markdown-body">
 
+<h1>HTML 元素陈列示例</h1>
 
-      <h1 id="点击跳转--阿蓝小站">点击跳转 =&gt; <a href="https://alan.xx.kg">阿蓝小站</a></h1>
+<p>本页按类别陈列 HTML 的常见元素，每个元素示例下方用文字标注对应的源码写法。本文件不包含任何 CSS 样式表、内联 style 属性或表现型属性，所有内容均为浏览器默认渲染效果。</p>
 
-<hr />
+<p>页面自身用到的页面级标签：<code>h1</code>、<code>p</code>、<code>hr</code>、<code>section</code>、<code>h2</code>、<code>h3</code>、<code>pre</code>、<code>code</code>。</p>
 
-<p>css样式引用：</p>
+<hr>
 
-<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;head&gt;</span>
-    <span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"https://alankejibpb.github.io/css/style.css"</span><span class="nt">&gt;</span>
-    <span class="nt">&lt;style&gt;</span>
-    	<span class="nt">body</span> <span class="p">{</span>
-	    	<span class="nl">box-sizing</span><span class="p">:</span> <span class="n">border-box</span><span class="p">;</span>
-	    	<span class="nl">min-width</span><span class="p">:</span> <span class="m">200px</span><span class="p">;</span>
-	    	<span class="nl">max-width</span><span class="p">:</span> <span class="m">980px</span><span class="p">;</span>
-	    	<span class="nl">margin</span><span class="p">:</span> <span class="m">0</span> <span class="nb">auto</span><span class="p">;</span>
-		    <span class="nl">padding</span><span class="p">:</span> <span class="m">45px</span><span class="p">;</span>
-    	<span class="p">}</span>
-    	<span class="k">@media</span> <span class="p">(</span><span class="n">prefers-color-scheme</span><span class="p">:</span> <span class="n">dark</span><span class="p">)</span> <span class="p">{</span>
-		    <span class="nt">body</span> <span class="p">{</span>
-			    <span class="nl">background-color</span><span class="p">:</span> <span class="m">#0d1117</span><span class="p">;</span>
-		    <span class="p">}</span>
-	    <span class="p">}</span>
-    <span class="nt">&lt;/style&gt;</span>
-<span class="nt">&lt;/head&gt;</span>
-<span class="nt">&lt;body&gt;</span>
-    <span class="nt">&lt;div</span> <span class="na">class=</span><span class="s">"markdown-body"</span><span class="nt">&gt;</span>
-        
-        <span class="c">&lt;!-- 此处填写md2html后的代码 --&gt;</span>
-        
-    <span class="nt">&lt;/div&gt;</span>
-<span class="nt">&lt;/body&gt;</span>
-</code></pre></div></div>
+<!-- ===================== 1. 文档结构 ===================== -->
+<section>
+<h2>一、文档结构元素</h2>
 
-<hr />
+<p>HTML 文档的最小骨架依次为：文档类型声明、<code>html</code> 根元素、<code>head</code> 头部、<code>body</code> 主体内容。</p>
 
-<p>点击跳转 =&gt; <a href="https://md2html.com/">md2html工具</a></p>
+<p>源码：</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;meta name="description" content="页面描述"&gt;
+  &lt;title&gt;页面标题&lt;/title&gt;
+  &lt;link rel="icon" href="favicon.ico"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- 页面可见内容写在这里 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p>其中 <code>&lt;!-- 注释内容 --&gt;</code> 为 HTML 注释，不会在页面上显示。</p>
+
+<p>源码（注释）：</p>
+<pre><code>&lt;!-- 这是一段 HTML 注释 --&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 2. 标题 ===================== -->
+<section>
+<h2>二、标题元素</h2>
+
+<h1>一级标题 h1</h1>
+<h2>二级标题 h2</h2>
+<h3>三级标题 h3</h3>
+<h4>四级标题 h4</h4>
+<h5>五级标题 h5</h5>
+<h6>六级标题 h6</h6>
+
+<p>源码：</p>
+<pre><code>&lt;h1&gt;一级标题 h1&lt;/h1&gt;
+&lt;h2&gt;二级标题 h2&lt;/h2&gt;
+&lt;h3&gt;三级标题 h3&lt;/h3&gt;
+&lt;h4&gt;四级标题 h4&lt;/h4&gt;
+&lt;h5&gt;五级标题 h5&lt;/h5&gt;
+&lt;h6&gt;六级标题 h6&lt;/h6&gt;</code></pre>
+
+<h3>分组标题 hgroup</h3>
+<hgroup>
+<h3>文章主标题</h3>
+<p>文章副标题</p>
+</hgroup>
+<p>源码：</p>
+<pre><code>&lt;hgroup&gt;
+  &lt;h3&gt;文章主标题&lt;/h3&gt;
+  &lt;p&gt;文章副标题&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 3. 段落与文本 ===================== -->
+<section>
+<h2>三、段落与文本级元素</h2>
+
+<h3>段落 p 与换行 br</h3>
+<p>这是第一段文字。段落是最基础的文本块容器，浏览器会在段落之间自动留出间距。</p>
+<p>这是第二段文字。<br>这里用 br 元素强制换行，<br>换行后仍属于同一个段落。</p>
+
+<p>源码：</p>
+<pre><code>&lt;p&gt;这是第一段文字。&lt;/p&gt;
+&lt;p&gt;这是第二段文字。&lt;br&gt;这里用 br 元素强制换行。&lt;/p&gt;</code></pre>
+
+<h3>强调与重要：strong、b、em、i</h3>
+<p><strong>strong 表示重要内容</strong>，<b>b 表示需要引起注意但不强调重要性的文本</b>，<em>em 表示语气强调</em>，<i>i 表示与常规不同的文本（如术语、外语）</i>。</p>
+
+<p>源码：</p>
+<pre><code>&lt;strong&gt;strong 表示重要内容&lt;/strong&gt;
+&lt;b&gt;b 表示需要引起注意的文本&lt;/b&gt;
+&lt;em&gt;em 表示语气强调&lt;/em&gt;
+&lt;i&gt;i 表示与常规不同的文本&lt;/i&gt;</code></pre>
+
+<h3>修订标记：del、ins、s、u</h3>
+<p>原价 <del>99 元</del>，现价 <ins>59 元</ins>；<s>已下架的旧型号</s>；<u>下划线标注的文本</u>。</p>
+
+<p>源码：</p>
+<pre><code>&lt;del&gt;99 元&lt;/del&gt;
+&lt;ins&gt;59 元&lt;/ins&gt;
+&lt;s&gt;已下架的旧型号&lt;/s&gt;
+&lt;u&gt;下划线标注的文本&lt;/u&gt;</code></pre>
+
+<h3>上下标：sub、sup 与小号文本 small</h3>
+<p>水的分子式是 H<sub>2</sub>O，面积单位是 cm<sup>2</sup>，<small>这段文字用 small 标记为附属小字说明</small>。</p>
+
+<p>源码：</p>
+<pre><code>H&lt;sub&gt;2&lt;/sub&gt;O
+cm&lt;sup&gt;2&lt;/sup&gt;
+&lt;small&gt;附属小字说明&lt;/small&gt;</code></pre>
+
+<h3>标记与计量相关：mark</h3>
+<p>搜索结果中<mark>被高亮的关键词</mark>会显示为默认的黄色背景。</p>
+
+<p>源码：</p>
+<pre><code>&lt;mark&gt;被高亮的关键词&lt;/mark&gt;</code></pre>
+
+<h3>引用：blockquote、q、cite</h3>
+<blockquote>
+<p>块级引用适用于整段引文，浏览器默认会做缩进处理。</p>
+</blockquote>
+<p>行内引用写作 <q>实践是检验真理的唯一标准</q>，出处可标注为 <cite>《实践论》</cite>。</p>
+
+<p>源码：</p>
+<pre><code>&lt;blockquote&gt;
+  &lt;p&gt;块级引用适用于整段引文。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;q&gt;实践是检验真理的唯一标准&lt;/q&gt;
+&lt;cite&gt;《实践论》&lt;/cite&gt;</code></pre>
+
+<h3>代码与技术文本：code、pre、kbd、samp、var</h3>
+<p>行内代码写作 <code>const a = 1;</code>，键盘输入用 <kbd>Ctrl</kbd> + <kbd>C</kbd>，程序输出用 <samp>Build succeeded</samp>，变量名用 <var>x</var>。</p>
+
+<p>源码：</p>
+<pre><code>&lt;code&gt;const a = 1;&lt;/code&gt;
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;
+&lt;samp&gt;Build succeeded&lt;/samp&gt;
+&lt;var&gt;x&lt;/var&gt;
+&lt;pre&gt;&lt;code&gt;多行代码块&lt;/code&gt;&lt;/pre&gt;</code></pre>
+
+<p>下面是 pre 代码块示例（pre 会保留空格与换行）：</p>
+<pre><code>function add(a, b) {
+    return a + b;
+}
+
+console.log(add(1, 2));</code></pre>
+
+<h3>缩写与术语：abbr、dfn</h3>
+<p><abbr title="HyperText Markup Language">HTML</abbr> 是标记语言；<dfn>元素</dfn>指构成 HTML 文档的基本单位。</p>
+
+<p>源码：</p>
+<pre><code>&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+&lt;dfn&gt;元素&lt;/dfn&gt;</code></pre>
+
+<h3>时间与地址：time、address</h3>
+<p>本文发布于 <time datetime="2026-12-11">2026 年 12 月 11 日</time>。</p>
+<address>
+联系方式：<a href="mailto:example@example.com">example@example.com</a>
+</address>
+
+<p>源码：</p>
+<pre><code>&lt;time datetime="2026-12-11"&gt;2026 年 12 月 11 日&lt;/time&gt;
+&lt;address&gt;联系方式：&lt;a href="mailto:example@example.com"&gt;example@example.com&lt;/a&gt;&lt;/address&gt;</code></pre>
+
+<h3>文字方向与注音：bdo、bdi、ruby、rt、rp</h3>
+<p>双向文字覆盖：<bdo dir="rtl">这段文字从右向左排列</bdo>；方向隔离：<bdi>إيان</bdi>。</p>
+<p>注音示例：<ruby>汉<rp>(</rp><rt>hàn</rt><rp>)</rp></ruby>字。</p>
+
+<p>源码：</p>
+<pre><code>&lt;bdo dir="rtl"&gt;这段文字从右向左排列&lt;/bdo&gt;
+&lt;bdi&gt;إيان&lt;/bdi&gt;
+&lt;ruby&gt;汉&lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;hàn&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;&lt;/ruby&gt;</code></pre>
+
+<h3>行内容器与断词机会：span、wbr</h3>
+<p>用 <span>span 作为无默认外观的行内容器</span> 包裹一段文字；超长地址可用 wbr 指定断行机会：verylongword<wbr>withbreakpoint<wbr>here。</p>
+
+<p>源码：</p>
+<pre><code>&lt;span&gt;行内容器&lt;/span&gt;
+verylongword&lt;wbr&gt;withbreakpoint&lt;wbr&gt;here</code></pre>
+
+<h3>不换行空格与软换行：nbsp、br、nobr（已废弃建议用保留字说明）</h3>
+<p>此处插一个不换行空格&nbsp;用于防止两词被拆分显示。</p>
+
+<p>源码：</p>
+<pre><code>&amp;nbsp;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 4. 列表 ===================== -->
+<section>
+<h2>四、列表元素</h2>
+
+<h3>无序列表 ul / li</h3>
+<ul>
+<li>苹果</li>
+<li>香蕉</li>
+<li>橙子</li>
+</ul>
+
+<p>源码：</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;苹果&lt;/li&gt;
+  &lt;li&gt;香蕉&lt;/li&gt;
+  &lt;li&gt;橙子&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<h3>有序列表 ol / li</h3>
+<ol>
+<li>打开文档</li>
+<li>修改内容</li>
+<li>保存文件</li>
+</ol>
+
+<p>指定起始序号：</p>
+<ol start="5">
+<li>第五项</li>
+<li>第六项</li>
+</ol>
+
+<p>源码：</p>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;打开文档&lt;/li&gt;
+  &lt;li&gt;修改内容&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol start="5"&gt;
+  &lt;li&gt;第五项&lt;/li&gt;
+  &lt;li&gt;第六项&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+<h3>嵌套列表</h3>
+<ul>
+<li>前端
+<ul>
+<li>HTML</li>
+<li>CSS</li>
+</ul>
+</li>
+<li>后端
+<ol>
+<li>数据库</li>
+<li>服务端</li>
+</ol>
+</li>
+</ul>
+
+<p>源码：</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;前端
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;后端
+    &lt;ol&gt;
+      &lt;li&gt;数据库&lt;/li&gt;
+      &lt;li&gt;服务端&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+<h3>描述列表 dl / dt / dd</h3>
+<dl>
+<dt>HTML</dt>
+<dd>负责网页的结构与内容。</dd>
+<dt>CSS</dt>
+<dd>负责网页的样式与布局。</dd>
+<dt>JavaScript</dt>
+<dd>负责网页的交互逻辑。</dd>
+</dl>
+
+<p>源码：</p>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;负责网页的结构与内容。&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;负责网页的样式与布局。&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+<h3>菜单列表 menu</h3>
+<menu>
+<li>新建</li>
+<li>打开</li>
+<li>保存</li>
+</menu>
+
+<p>源码：</p>
+<pre><code>&lt;menu&gt;
+  &lt;li&gt;新建&lt;/li&gt;
+  &lt;li&gt;打开&lt;/li&gt;
+&lt;/menu&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 5. 链接 ===================== -->
+<section>
+<h2>五、超链接元素</h2>
+
+<p>普通链接：<a href="https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element">访问 MDN HTML 元素参考</a></p>
+<p>新窗口打开：<a href="https://www.w3.org/" target="_blank" rel="noopener">访问 W3C 官网</a></p>
+<p>邮件链接：<a href="mailto:example@example.com">发送邮件</a></p>
+<p>电话链接：<a href="tel:+8613800000000">拨打电话</a></p>
+<p>页内锚点：<a href="#anchor-demo">跳转到本页锚点示例</a></p>
+<p id="anchor-demo">这里是锚点目标位置（由元素的 id 属性定义）。</p>
+
+<p>源码：</p>
+<pre><code>&lt;a href="https://developer.mozilla.org/"&gt;访问 MDN&lt;/a&gt;
+&lt;a href="https://www.w3.org/" target="_blank" rel="noopener"&gt;新窗口打开&lt;/a&gt;
+&lt;a href="mailto:example@example.com"&gt;发送邮件&lt;/a&gt;
+&lt;a href="tel:+8613800000000"&gt;拨打电话&lt;/a&gt;
+&lt;a href="#anchor-demo"&gt;跳转到锚点&lt;/a&gt;
+&lt;p id="anchor-demo"&gt;锚点目标位置&lt;/p&gt;</code></pre>
+
+<h3>导航容器 nav</h3>
+<nav>
+<a href="#link">链接</a> |
+<a href="#table">表格</a> |
+<a href="#form">表单</a>
+</nav>
+
+<p>源码：</p>
+<pre><code>&lt;nav&gt;
+  &lt;a href="#link"&gt;链接&lt;/a&gt;
+  &lt;a href="#table"&gt;表格&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 6. 图片与图形 ===================== -->
+<section>
+<h2>六、图片与图形元素</h2>
+
+<h3>图片 img</h3>
+<p>下图使用内嵌 SVG 数据作为图片源，仅用于演示 img 标签本身，不含任何样式设置。</p>
+<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Crect x='2' y='2' width='116' height='56' fill='none' stroke='black' stroke-width='2'/%3E%3Ctext x='60' y='36' text-anchor='middle' font-size='16'%3EIMG%3C/text%3E%3C/svg%3E" alt="示例图片替代文本" title="图片标题提示">
+
+<p>源码：</p>
+<pre><code>&lt;img src="图片地址.jpg" alt="替代文本" title="鼠标悬停提示"&gt;</code></pre>
+
+<h3>图注容器 figure / figcaption</h3>
+<figure>
+<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Crect x='2' y='2' width='116' height='56' fill='none' stroke='black' stroke-width='2'/%3E%3Ctext x='60' y='36' text-anchor='middle' font-size='16'%3EFIGURE%3C/text%3E%3C/svg%3E" alt="被 figure 包裹的示例图片">
+<figcaption>图 1：由 figure 包裹、figcaption 提供图注说明的示例。</figcaption>
+</figure>
+
+<p>源码：</p>
+<pre><code>&lt;figure&gt;
+  &lt;img src="图片地址.jpg" alt="替代文本"&gt;
+  &lt;figcaption&gt;图 1：图注说明&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+
+<h3>响应式图片 picture / source</h3>
+<picture>
+<source srcset="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Ctext x='60' y='36' text-anchor='middle' font-size='14'%3EPICTURE%3C/text%3E%3C/svg%3E" media="(min-width: 1px)">
+<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Ctext x='60' y='36' text-anchor='middle' font-size='14'%3EIMG%3C/text%3E%3C/svg%3E" alt="picture 示例">
+</picture>
+
+<p>源码：</p>
+<pre><code>&lt;picture&gt;
+  &lt;source srcset="large.jpg" media="(min-width: 800px)"&gt;
+  &lt;source srcset="small.jpg"&gt;
+  &lt;img src="default.jpg" alt="替代文本"&gt;
+&lt;/picture&gt;</code></pre>
+
+<h3>内联矢量图 svg</h3>
+<svg viewBox="0 0 120 60">
+<circle cx="30" cy="30" r="22"/>
+<rect x="64" y="8" width="44" height="44"/>
+</svg>
+
+<p>源码：</p>
+<pre><code>&lt;svg viewBox="0 0 120 60"&gt;
+  &lt;circle cx="30" cy="30" r="22"&gt;&lt;/circle&gt;
+  &lt;rect x="64" y="8" width="44" height="44"&gt;&lt;/rect&gt;
+&lt;/svg&gt;</code></pre>
+
+<h3>位图绘图区 canvas</h3>
+<canvas>当前浏览器不支持 canvas 时显示的替代文字。</canvas>
+
+<p>源码：</p>
+<pre><code>&lt;canvas&gt;不支持时的替代文字&lt;/canvas&gt;</code></pre>
+
+<h3>图像热区 map / area</h3>
+<p>下面的图片被定义为图像映射，点击矩形区域可跳转链接（此处链接指向本页锚点）。</p>
+<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80'%3E%3Crect x='2' y='2' width='196' height='76' fill='none' stroke='black' stroke-width='2'/%3E%3Ctext x='100' y='46' text-anchor='middle' font-size='14'%3EMAP AREA%3C/text%3E%3C/svg%3E" alt="图像映射示例" usemap="#demo-map">
+<map name="demo-map">
+<area shape="rect" coords="0,0,100,80" href="#link" alt="左半区链接">
+<area shape="rect" coords="100,0,200,80" href="#table" alt="右半区链接">
+</map>
+
+<p>源码：</p>
+<pre><code>&lt;img src="图片地址.jpg" alt="替代文本" usemap="#demo-map"&gt;
+&lt;map name="demo-map"&gt;
+  &lt;area shape="rect" coords="0,0,100,80" href="#link" alt="左半区链接"&gt;
+  &lt;area shape="rect" coords="100,0,200,80" href="#table" alt="右半区链接"&gt;
+&lt;/map&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 7. 表格 ===================== -->
+<section>
+<h2 id="table">七、表格元素</h2>
+
+<table>
+<caption>表 1：学生成绩表（caption 为表格标题）</caption>
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th>姓名</th>
+<th>科目</th>
+<th>成绩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>张三</td>
+<td>语文</td>
+<td>92</td>
+</tr>
+<tr>
+<td>李四</td>
+<td>数学</td>
+<td>88</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td>平均</td>
+<td>—</td>
+<td>90</td>
+</tr>
+</tfoot>
+</table>
+
+<p>源码：</p>
+<pre><code>&lt;table&gt;
+  &lt;caption&gt;表 1：学生成绩表&lt;/caption&gt;
+  &lt;colgroup&gt;
+    &lt;col&gt;&lt;col&gt;&lt;col&gt;
+  &lt;/colgroup&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;姓名&lt;/th&gt;&lt;th&gt;科目&lt;/th&gt;&lt;th&gt;成绩&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;张三&lt;/td&gt;&lt;td&gt;语文&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td&gt;平均&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+<h3>单元格合并 colspan / rowspan</h3>
+<table>
+<caption>表 2：单元格合并（colspan 横向合并，rowspan 纵向合并）</caption>
+<thead>
+<tr>
+<th>部门</th>
+<th>项目</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2">技术部</td>
+<td>前端</td>
+<td>张三</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>李四</td>
+</tr>
+<tr>
+<td colspan="2">合计人数</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+
+<p>源码：</p>
+<pre><code>&lt;tr&gt;
+  &lt;td rowspan="2"&gt;技术部&lt;/td&gt;
+  &lt;td&gt;前端&lt;/td&gt;
+  &lt;td&gt;张三&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;后端&lt;/td&gt;
+  &lt;td&gt;李四&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td colspan="2"&gt;合计人数&lt;/td&gt;
+  &lt;td&gt;2&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 8. 表单 ===================== -->
+<section>
+<h2 id="form">八、表单元素</h2>
+
+<form action="#" method="get">
+<fieldset>
+<legend>基本信息（fieldset 分组 + legend 组标题）</legend>
+
+<p>
+<label for="in-name">姓名（text）</label>
+<input type="text" id="in-name" name="name" placeholder="请输入姓名">
+</p>
+
+<p>
+<label for="in-pwd">密码（password）</label>
+<input type="password" id="in-pwd" name="pwd">
+</p>
+
+<p>
+<label for="in-email">邮箱（email）</label>
+<input type="email" id="in-email" name="email" placeholder="name@example.com">
+</p>
+
+<p>
+<label for="in-num">年龄（number）</label>
+<input type="number" id="in-num" name="age" min="0" max="150" step="1" value="18">
+</p>
+
+<p>
+<label for="in-date">日期（date）</label>
+<input type="date" id="in-date" name="birthday">
+</p>
+
+<p>
+<label for="in-tel">电话（tel）</label>
+<input type="tel" id="in-tel" name="tel">
+</p>
+
+<p>
+<label for="in-url">网址（url）</label>
+<input type="url" id="in-url" name="site">
+</p>
+
+<p>
+<label for="in-search">搜索框（search）</label>
+<input type="search" id="in-search" name="q">
+</p>
+
+<p>
+<label for="in-range">满意度（range）</label>
+<input type="range" id="in-range" name="score" min="0" max="10" value="5">
+</p>
+
+<p>
+<label for="in-color">颜色（color）</label>
+<input type="color" id="in-color" name="color" value="#000000">
+</p>
+
+<p>
+<label for="in-file">文件（file）</label>
+<input type="file" id="in-file" name="attachment">
+</p>
+
+<p>
+<label for="in-hidden">隐藏字段（hidden，不显示占位，仅提示存在）</label>
+<input type="text" id="in-hidden" name="demo" value="这是一般文本框，hidden 类型的输入框不可见" readonly>
+</p>
+
+<p>多行文本（textarea）：</p>
+<p>
+<label for="in-textarea">留言</label>
+<textarea id="in-textarea" name="message" rows="4" cols="40" placeholder="请输入留言内容"></textarea>
+</p>
+</fieldset>
+
+<fieldset>
+<legend>选择类控件</legend>
+
+<p>
+<label for="in-select">下拉选择（select / option）</label>
+<select id="in-select" name="city">
+<option value="">请选择城市</option>
+<optgroup label="华北">
+<option value="bj">北京</option>
+<option value="tj">天津</option>
+</optgroup>
+<optgroup label="华东">
+<option value="sh" selected>上海</option>
+<option value="hz">杭州</option>
+</optgroup>
+</select>
+</p>
+
+<p>
+<label for="in-multi">多选列表（select multiple）</label>
+<select id="in-multi" name="tags" multiple size="4">
+<option value="a">标签 A</option>
+<option value="b">标签 B</option>
+<option value="c">标签 C</option>
+<option value="d">标签 D</option>
+</select>
+</p>
+
+<p>单选按钮组（radio）：</p>
+<p>
+<input type="radio" id="r-1" name="gender" value="male" checked>
+<label for="r-1">男</label>
+<input type="radio" id="r-2" name="gender" value="female">
+<label for="r-2">女</label>
+</p>
+
+<p>复选框组（checkbox）：</p>
+<p>
+<input type="checkbox" id="c-1" name="hobby" value="read" checked>
+<label for="c-1">阅读</label>
+<input type="checkbox" id="c-2" name="hobby" value="music">
+<label for="c-2">音乐</label>
+<input type="checkbox" id="c-3" name="hobby" value="sport">
+<label for="c-3">运动</label>
+</p>
+
+<p>
+<label for="in-datalist">输入建议（datalist 与 input 关联）</label>
+<input type="text" id="in-datalist" name="browser" list="browser-list">
+<datalist id="browser-list">
+<option value="Chrome"></option>
+<option value="Edge"></option>
+<option value="Firefox"></option>
+<option value="Safari"></option>
+</datalist>
+</p>
+</fieldset>
+
+<fieldset>
+<legend>操作与输出类</legend>
+
+<p>
+<button type="submit">提交按钮（button type=submit）</button>
+<button type="reset">重置按钮（button type=reset）</button>
+<button type="button">普通按钮（button type=button）</button>
+</p>
+
+<p>
+<input type="submit" value="input 提交按钮">
+<input type="reset" value="input 重置按钮">
+<input type="button" value="input 普通按钮">
+</p>
+
+<p>
+<label for="in-output">计算结果输出（output）</label>
+<output id="in-output" for="in-num">18</output>
+</p>
+
+<p>
+<label for="in-progress">任务进度（progress）</label>
+<progress id="in-progress" max="100" value="60">60%</progress>
+</p>
+
+<p>
+<label for="in-meter">磁盘占用（meter）</label>
+<meter id="in-meter" min="0" max="100" low="30" high="80" optimum="20" value="65">65%</meter>
+</p>
+</fieldset>
+</form>
+
+<p>源码（表单主干）：</p>
+<pre><code>&lt;form action="#" method="get"&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;基本信息&lt;/legend&gt;
+    &lt;label for="in-name"&gt;姓名&lt;/label&gt;
+    &lt;input type="text" id="in-name" name="name" placeholder="请输入姓名"&gt;
+    &lt;input type="password" id="in-pwd" name="pwd"&gt;
+    &lt;input type="email" id="in-email" name="email"&gt;
+    &lt;input type="number" id="in-num" name="age" min="0" max="150"&gt;
+    &lt;input type="date" id="in-date" name="birthday"&gt;
+    &lt;input type="range" id="in-range" name="score" min="0" max="10"&gt;
+    &lt;input type="color" id="in-color" name="color"&gt;
+    &lt;input type="file" id="in-file" name="attachment"&gt;
+    &lt;input type="hidden" name="token" value="abc"&gt;
+    &lt;textarea id="in-textarea" name="message" rows="4" cols="40"&gt;&lt;/textarea&gt;
+    &lt;select id="in-select" name="city"&gt;
+      &lt;optgroup label="华东"&gt;
+        &lt;option value="sh" selected&gt;上海&lt;/option&gt;
+      &lt;/optgroup&gt;
+    &lt;/select&gt;
+    &lt;select id="in-multi" name="tags" multiple size="4"&gt;&lt;/select&gt;
+    &lt;input type="radio" id="r-1" name="gender" value="male" checked&gt;
+    &lt;input type="checkbox" id="c-1" name="hobby" value="read" checked&gt;
+    &lt;input type="text" list="browser-list"&gt;
+    &lt;datalist id="browser-list"&gt;
+      &lt;option value="Chrome"&gt;&lt;/option&gt;
+    &lt;/datalist&gt;
+    &lt;button type="submit"&gt;提交&lt;/button&gt;
+    &lt;button type="reset"&gt;重置&lt;/button&gt;
+    &lt;output for="in-num"&gt;18&lt;/output&gt;
+    &lt;progress max="100" value="60"&gt;60%&lt;/progress&gt;
+    &lt;meter min="0" max="100" value="65"&gt;65%&lt;/meter&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 9. 多媒体与嵌入 ===================== -->
+<section>
+<h2>九、多媒体与嵌入元素</h2>
+
+<h3>音频 audio</h3>
+<audio controls>
+<source src="example.mp3" type="audio/mpeg">
+您的浏览器不支持 audio 元素。
+</audio>
+
+<p>源码：</p>
+<pre><code>&lt;audio controls&gt;
+  &lt;source src="example.mp3" type="audio/mpeg"&gt;
+  &lt;source src="example.ogg" type="audio/ogg"&gt;
+  您的浏览器不支持 audio 元素。
+&lt;/audio&gt;</code></pre>
+
+<h3>视频 video</h3>
+<video controls width="240">
+<source src="example.mp4" type="video/mp4">
+<track kind="captions" src="captions.vtt" srclang="zh" label="中文字幕">
+您的浏览器不支持 video 元素。
+</video>
+
+<p>源码：</p>
+<pre><code>&lt;video controls width="240"&gt;
+  &lt;source src="example.mp4" type="video/mp4"&gt;
+  &lt;track kind="captions" src="captions.vtt" srclang="zh" label="中文字幕"&gt;
+  您的浏览器不支持 video 元素。
+&lt;/video&gt;</code></pre>
+
+<h3>内联框架 iframe</h3>
+<iframe src="about:blank" title="内联框架示例" width="240" height="80">您的浏览器不支持 iframe。</iframe>
+
+<p>源码：</p>
+<pre><code>&lt;iframe src="https://example.com" title="内联框架示例" width="240" height="80"&gt;&lt;/iframe&gt;</code></pre>
+
+<h3>嵌入内容 embed 与 object</h3>
+<p>embed 用于嵌入外部内容，object 用于嵌入外部资源，二者在不同场景下互为替代：</p>
+<embed src="about:blank" type="text/html">
+<object data="about:blank" type="text/html">object 无法渲染时的替代文字。</object>
+
+<p>源码：</p>
+<pre><code>&lt;embed src="file.pdf" type="application/pdf"&gt;
+&lt;object data="file.pdf" type="application/pdf"&gt;替代文字&lt;/object&gt;</code></pre>
+
+<h3>媒体时间轴字幕 track 说明</h3>
+<p>track 元素作为 video、audio 的子元素，提供字幕、章节、描述等文本轨，常用属性为 kind、src、srclang、label、default。</p>
+
+<p>源码：</p>
+<pre><code>&lt;track kind="captions" src="captions.vtt" srclang="zh" label="中文字幕" default&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 10. 语义化布局 ===================== -->
+<section>
+<h2>十、结构与语义化元素</h2>
+
+<p>下面演示常见的页面结构语义标签，各标签用途如下。</p>
+
+<header>
+<h3>header 页头</h3>
+<p>通常放站标、页面标题、导航等引导性内容。</p>
+</header>
+
+<nav>
+<p>nav 导航区：<a href="#link">链接</a> | <a href="#table">表格</a> | <a href="#form">表单</a></p>
+</nav>
+
+<main>
+<p>main 主内容区，同一页面通常只出现一个。</p>
+
+<article>
+<h3>article 独立文章</h3>
+<p>可独立分发或复用的完整内容，例如一篇博客、一条新闻。</p>
+
+<section>
+<h3>section 主题区块</h3>
+<p>按主题划分的内容分区，一般应带有标题。</p>
+</section>
+</article>
+
+<aside>
+<p>aside 侧边栏内容，表示与主内容相关但非必需的补充信息。</p>
+</aside>
+</main>
+
+<footer>
+<p>footer 页脚，常见用途为版权信息、联系方式、站点地图。</p>
+</footer>
+
+<p>源码：</p>
+<pre><code>&lt;header&gt;页头&lt;/header&gt;
+&lt;nav&gt;导航&lt;/nav&gt;
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;section&gt;主题区块&lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;侧边栏&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;页脚&lt;/footer&gt;</code></pre>
+
+<h3>可折叠详情 details / summary</h3>
+<details>
+<summary>点击展开查看详细说明（summary 为折叠条标题）</summary>
+<p>这里是 details 展开后显示的内容。默认状态为收起，添加 open 属性可默认展开。</p>
+</details>
+
+<p>源码：</p>
+<pre><code>&lt;details&gt;
+  &lt;summary&gt;点击展开查看详细说明&lt;/summary&gt;
+  &lt;p&gt;展开后显示的内容。&lt;/p&gt;
+&lt;/details&gt;
+&lt;details open&gt;默认展开的详情&lt;/details&gt;</code></pre>
+
+<h3>对话框 dialog</h3>
+<p>下面的 dialog 使用默认的关闭状态，因此不显示；它需要通过 open 属性或脚本控制显示。</p>
+<dialog>
+<p>这是 dialog 对话框内容。</p>
+</dialog>
+
+<p>源码：</p>
+<pre><code>&lt;dialog open&gt;
+  &lt;p&gt;这是 dialog 对话框内容。&lt;/p&gt;
+&lt;/dialog&gt;</code></pre>
+
+<h3>弹出提示 popover 说明</h3>
+<p>任意元素可通过 popover 属性配合触发按钮实现轻量浮层，此处仅作属性说明，不做实际弹层演示。</p>
+
+<p>源码：</p>
+<pre><code>&lt;button popovertarget="tip"&gt;打开提示&lt;/button&gt;
+&lt;div id="tip" popover&gt;提示内容&lt;/div&gt;</code></pre>
+
+<h3>进度与分区容器：section、div 与 span</h3>
+<div>
+<p>div 是无语义的块级容器，仅用于组织内容结构。</p>
+</div>
+
+<p>源码：</p>
+<pre><code>&lt;div&gt;无语义块级容器&lt;/div&gt;</code></pre>
+</section>
+
+<hr>
+
+<!-- ===================== 11. 脚本与模板 ===================== -->
+<section>
+<h2>十一、脚本、模板与高级元素</h2>
+
+<h3>脚本 script 与降级提示 noscript</h3>
+<p>script 元素用于嵌入或引用 JavaScript，可放在 head 或 body 中；noscript 用于在脚本被禁用时显示提示。本页面为静态陈列页，未实际执行任何脚本，仅以源码形式说明写法。</p>
+
+<p>源码：</p>
+<pre><code>&lt;script&gt;
+  console.log("Hello");
+&lt;/script&gt;
+&lt;script src="main.js" defer&gt;&lt;/script&gt;
+&lt;noscript&gt;您的浏览器已禁用 JavaScript。&lt;/noscript&gt;</code></pre>
+
+<h3>模板 template</h3>
+<p>template 中的内容在加载时不会渲染，可由脚本克隆后插入文档。</p>
+
+<p>源码：</p>
+<pre><code>&lt;template id="row"&gt;
+  &lt;tr&gt;&lt;td&gt;单元格&lt;/td&gt;&lt;/tr&gt;
+&lt;/template&gt;</code></pre>
+
+<h3>插槽 slot 与自定义元素</h3>
+<p>slot 用于 Web Components 的影子 DOM 内容分发；自定义元素需以连字符命名，如 my-card，并由脚本注册。</p>
+
+<p>源码：</p>
+<pre><code>&lt;my-card&gt;
+  &lt;span slot="title"&gt;标题内容&lt;/span&gt;
+&lt;/my-card&gt;</code></pre>
+
+<h3>度量与仪表：progress、meter 回顾</h3>
+<p>progress 表示任务完成进度，meter 表示已知范围内的标量测量值，二者均已在上文表单章节演示。</p>
+
+<p>源码：</p>
+<pre><code>&lt;progress max="100" value="60"&gt;60%&lt;/progress&gt;
+&lt;meter min="0" max="100" value="65"&gt;65%&lt;/meter&gt;</code></pre>
+
+<h3>并不建议使用的过时元素</h3>
+<p>以下元素已废弃，仅作识别用途，不建议在新文档中使用：center（居中）、font（字体）、marquee（滚动）、blink（闪烁）、big、tt、frame、frameset、acronym。</p>
+</section>
+
+<hr>
+
+<!-- ===================== 12. 字符实体 ===================== -->
+<section>
+<h2>十二、字符实体</h2>
+
+<p>小于号：&lt;　大于号：&gt;　和号：&amp;　双引号：&quot;　单引号：&apos;　版权号：&copy;　注册商标：&reg;　商标：&trade;　不换行空格：&nbsp;　人民币符号：&yen;　度数符号：&deg;　乘号：&times;　除号：&divide;</p>
+
+<p>源码：</p>
+<pre><code>&amp;lt;   &amp;gt;   &amp;amp;   &amp;quot;   &amp;apos;
+&amp;copy;  &amp;reg;  &amp;trade;  &amp;nbsp;  &amp;yen;
+&amp;deg;   &amp;times; &amp;divide;
+&amp;#169;  &amp;#x00A9;   （数字实体写法）</code></pre>
+</section>
 
     </div>
   </body>
